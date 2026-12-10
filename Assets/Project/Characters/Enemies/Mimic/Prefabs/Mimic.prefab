@@ -207,7 +207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mimic
   maxHealth: 90
-  biteDamage: 7
+  biteDamage: 2
   contactDamage: 1
   interactRange: 1.5
   openPause: 0.5
@@ -246,7 +246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65cb4c30f97594e4887d9cfe4b580581, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
-  flashColor: {r: 1, g: 0.34901962, b: 0.34901962, a: 1}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashTime: 0.08
   flashes: 1
 --- !u!1 &7614661316726470035
@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff6ed5ee85133b741829b39ca3f4e80a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackHitbox
-  damage: 5
+  damage: 2
 --- !u!61 &7891382314370493196
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -397,6 +397,10 @@ PrefabInstance:
       propertyPath: showRange
       value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8261475600434213408, guid: 0d1571f9496c89b46bac8b7516e878e8, type: 3}
+      propertyPath: keyboardIcon
+      value: 
+      objectReference: {fileID: 8998304892480942260, guid: 121845ff66c28b543bbdf038fc83256c, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

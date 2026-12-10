@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963cc61e4ef85f64998cc9178d2c4d0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skeleton
-  maxHealth: 30
+  maxHealth: 20
   contactDamage: 1
   patrolSpeed: 1
   chaseSpeed: 2
@@ -319,4 +319,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff6ed5ee85133b741829b39ca3f4e80a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackHitbox
-  damage: 8
+  damage: 2

@@ -5,10 +5,9 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
 {
     private enum State { Patrol, Chase, Attack, Hurt, Dead }
 
-    [Header("Vida e dano")]
+    [Header("Vida e contato")]
     [SerializeField] private int maxHealth = 30;
-    [SerializeField] private int damage = 2;
-    [SerializeField] private int contactDamage = 1;
+    [SerializeField] private int contactDamage = 1; // o golpe (2) fica no EnemyAttackHitbox
 
     [Header("Movimento")]
     [SerializeField] private float patrolSpeed = 1.5f; // 0 = fica parado até ver o player
@@ -18,6 +17,7 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
     [SerializeField] private bool spriteFacesRight = true;
 
     [Header("Combate")]
+    [SerializeField] private Transform attackHitbox; // filho AttackHitBox (trigger) animado no clip Attack
     [SerializeField] private float sightRange = 6f;
     [SerializeField] private float attackRange = 1.2f;
     [SerializeField] private float attackCooldown = 1f;
@@ -61,7 +61,7 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
 
     void Start()
     {
-        PlayerHealth p = FindFirstObjectByType<PlayerHealth>();
+        PlayerHealth p = FindAnyObjectByType<PlayerHealth>();
         if (p != null)
         {
             player = p.transform;
@@ -125,23 +125,13 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
         }
     }
 
-    // Animation Event no clip Attack, no frame do golpe
-    public void DealAttackDamage()
-    {
-        if (state != State.Attack || player == null || playerHealth == null) return;
-
-        float dx = Mathf.Abs(player.position.x - transform.position.x);
-        float dy = Mathf.Abs(player.position.y - transform.position.y);
-        if (dx <= attackRange + 0.2f && dy <= 1.5f)
-            playerHealth.TakeDamage(damage, transform.position);
-    }
-
+    // Contato fraco; durante o ataque só vale a hitbox
     void OnCollisionStay2D(Collision2D collision)
     {
-        if (state == State.Dead) return;
+        if (state == State.Dead || state == State.Attack) return;
 
         PlayerHealth p = collision.collider.GetComponentInParent<PlayerHealth>();
-        if (p != null) p.TakeDamage(contactDamage, transform.position);
+        if (p != null && contactDamage > 0) p.TakeDamage(contactDamage, transform.position);
     }
 
     public void ApplyKnockback(Vector2 velocity)
@@ -158,7 +148,7 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
 
         health -= amount;
         if (flash != null) flash.Flash();
-        
+
         if (health <= 0)
         {
             if (actionRoutine != null) StopCoroutine(actionRoutine);
@@ -176,10 +166,12 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
     private IEnumerator Hurt()
     {
         state = State.Hurt;
+        DisableHitbox();
         PlayAnim(hurtAnim, true);
         yield return WaitForAnimation(hurtAnim);
 
         nextHurtAllowed = Time.time + hurtImmunityTime;
+        currentAnim = null;
         state = State.Patrol;
         actionRoutine = null;
     }
@@ -188,6 +180,7 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
     {
         if (CameraShake.Instance != null) CameraShake.Instance.ShakeHeavy();
         state = State.Dead;
+        DisableHitbox();
         col.enabled = false;
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
@@ -202,13 +195,24 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
     private IEnumerator Attack()
     {
         state = State.Attack;
+        UpdateFlip(); // garante o lado certo da hitbox
         PlayAnim(attackAnim, true);
 
         yield return WaitForAnimation(attackAnim);
 
+        DisableHitbox();
         nextAttackTime = Time.time + attackCooldown;
+        currentAnim = null;
         state = State.Patrol;
         actionRoutine = null;
+    }
+
+    // Garante que a hitbox nunca fique ligada se o ataque for interrompido
+    private void DisableHitbox()
+    {
+        if (attackHitbox == null) return;
+        BoxCollider2D b = attackHitbox.GetComponent<BoxCollider2D>();
+        if (b != null) b.enabled = false;
     }
 
     private void Move(float speed)
@@ -255,6 +259,13 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
     private void UpdateFlip()
     {
         sr.flipX = spriteFacesRight ? dir < 0 : dir > 0;
+
+        // Espelha a hitbox pela escala (inverte Offset e Size do collider)
+        if (attackHitbox != null)
+        {
+            float side = spriteFacesRight ? dir : -dir;
+            attackHitbox.localScale = new Vector3(side, 1f, 1f);
+        }
     }
 
     private void PlayAnim(string anim, bool restart = false)
@@ -275,9 +286,12 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
             yield return null;
         }
 
-        while (animator.GetCurrentAnimatorStateInfo(0).IsName(anim) &&
+        float maxWait = 3f;
+        while (maxWait > 0f &&
+               animator.GetCurrentAnimatorStateInfo(0).IsName(anim) &&
                animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
         {
+            maxWait -= Time.deltaTime;
             yield return null;
         }
     }
