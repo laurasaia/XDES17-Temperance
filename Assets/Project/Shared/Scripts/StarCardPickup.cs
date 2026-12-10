@@ -12,6 +12,13 @@ public class StarCardPickup : MonoBehaviour
     [SerializeField] private float bobHeight = 0.1f;
     [SerializeField] private float bobSpeed = 2f;
 
+    [Header("Efeitos ao pegar")]
+    [SerializeField] private bool playActIntro = true;      // desmarque na carta final
+    [SerializeField] private AudioClip firstTrack;          // toca por firstDuration
+    [SerializeField] private AudioClip finalTrack;          // música definitiva depois
+
+    [SerializeField] private float musicSilence = 1f;   // pausa antes da faixa da carta
+
     private PlayerInventory player;
     private bool collected;
     private Vector3 basePos;
@@ -67,10 +74,13 @@ public class StarCardPickup : MonoBehaviour
         if (CameraShake.Instance != null) CameraShake.Instance.ShakeLight();
         GetComponent<SpriteRenderer>().enabled = false;
 
+        // Música: primeira faixa até o fim, depois a definitiva
+        if (MusicManager.Instance != null && firstTrack != null)
+            MusicManager.Instance.PlaySequence(firstTrack, finalTrack, 1.5f, musicSilence, 2f);
+
         yield return new WaitForSeconds(holdAfterPickup);
 
-        // Mostra "Ato 2, A Lua" por cima da fase, sem recarregar a cena
-        if (ActIntroOverlay.Instance != null)
+        if (playActIntro && ActIntroOverlay.Instance != null)
             yield return ActIntroOverlay.Instance.Play();
 
         gameObject.SetActive(false);

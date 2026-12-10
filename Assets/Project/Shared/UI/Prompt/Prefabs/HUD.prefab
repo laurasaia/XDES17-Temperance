@@ -166,8 +166,8 @@ MonoBehaviour:
   fadeTime: 1
   titleHold: 3
   cardHold: 3
-  music: {fileID: 0}
-  musicFadeTime: 2
+  moonTrack: {fileID: 8300000, guid: 3ab9db8ca7279db4ab5da83e4c64902d, type: 3}
+  musicFadeTime: 3
   musicVolume: 0.4
   hideDuringIntro:
   - {fileID: 6533161007064331234}
@@ -1082,7 +1082,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 80, y: -150}
-  m_SizeDelta: {x: 73, y: 57}
+  m_SizeDelta: {x: 80, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1011590192327986687
 CanvasRenderer:
@@ -1114,7 +1114,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 8473866954013550209, guid: ee7c9147ba339e949942b75ec4da56c9, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1687,6 +1687,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardHud
   cardIcon: {fileID: 5651676237400830126}
+  stages:
+  - {fileID: 8473866954013550209, guid: ee7c9147ba339e949942b75ec4da56c9, type: 3}
+  - {fileID: -2285876516895942323, guid: 66d5264d93f636c45a75f0b0cde3c26d, type: 3}
 --- !u!1 &7085254206562469179
 GameObject:
   m_ObjectHideFlags: 0

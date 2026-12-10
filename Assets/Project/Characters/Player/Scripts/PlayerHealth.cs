@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    [SerializeField] private int maxHealth = 20;
+    [SerializeField] private int maxHealth = 12;   // 6 corações x 2
     [SerializeField] private float invulnerabilityTime = 1f;
     [SerializeField] private float hurtDuration = 0.3f;
     [SerializeField] private Vector2 knockback = new Vector2(4f, 5f);
@@ -34,15 +34,15 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(int amount) => TryTakeDamage(amount, transform.position);
 
-    public void TakeDamage(int amount, Vector2 sourcePosition) => TryTakeDamage(amount, sourcePosition);
+    public void TakeDamage(int amount, Vector2 sourcePosition, bool applyKnockback = true)
+        => TryTakeDamage(amount, sourcePosition, applyKnockback);
 
     // Devolve true se o dano realmente entrou (quem ataca usa isso para saber se o golpe foi gasto)
-    public bool TryTakeDamage(int amount, Vector2 sourcePosition)
+    public bool TryTakeDamage(int amount, Vector2 sourcePosition, bool applyKnockback = true)
     {
         if (IsDead) return false;
 
         // Durante a invulnerabilidade, só passa dano MAIOR que o último recebido
-        // (assim o contato fraco não "come" o golpe forte da arma)
         if (Time.time < invulnerableUntil && amount <= lastDamage) return false;
 
         lastDamage = amount;
@@ -68,7 +68,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (CameraShake.Instance != null) CameraShake.Instance.ShakeLight(dirX);
 
         hurtUntil = Time.time + hurtDuration;
-        rb.linearVelocity = new Vector2(dirX * knockback.x, knockback.y);
+        if (applyKnockback)
+            rb.linearVelocity = new Vector2(dirX * knockback.x, knockback.y);
         return true;
     }
 
