@@ -16,6 +16,8 @@ public class ActIntroOverlay : MonoBehaviour
     [SerializeField] private AudioSource music;
     [SerializeField] private float musicFadeTime = 2f;
     [SerializeField] private float musicVolume = 0.4f;
+    [Header("HUD que some durante a intro")]
+    [SerializeField] private CanvasGroup[] hideDuringIntro;
 
     void Awake()
     {
@@ -27,6 +29,8 @@ public class ActIntroOverlay : MonoBehaviour
 
     public IEnumerator Play()
     {
+        foreach (var g in hideDuringIntro) if (g != null) g.alpha = 0f;
+        
         root.blocksRaycasts = true;
         yield return Fade(root, 0f, 1f);
 
@@ -41,6 +45,7 @@ public class ActIntroOverlay : MonoBehaviour
         yield return Fade(root, 1f, 0f);
         root.blocksRaycasts = false;
 
+        foreach (var g in hideDuringIntro) if (g != null) g.alpha = 1f;
         // Começa a música da fase com fade in
         if (music != null)
         {
