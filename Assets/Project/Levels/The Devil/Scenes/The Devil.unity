@@ -3503,7 +3503,7 @@ MonoBehaviour:
   waveSizes: 02000000020000000200000002000000
   startDelay: 3
   betweenWaves: 2
-  spawnInterval: 0.6
+  extraOffsetX: 1.2
 --- !u!4 &1067723141
 Transform:
   m_ObjectHideFlags: 0
@@ -3576,7 +3576,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7329961236157219840, guid: 8b87a706983cba54db974b36b078facb, type: 3}
       propertyPath: damage
-      value: 60
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
