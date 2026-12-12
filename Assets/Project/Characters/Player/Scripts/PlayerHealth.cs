@@ -14,6 +14,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private int lastDamage;
     private float invulnerableUntil;
     private float hurtUntil;
+    private HitFlash flash;
 
     public int Health => health;
     public int MaxHealth => maxHealth;
@@ -23,6 +24,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        flash = GetComponentInChildren<HitFlash>(); 
         health = maxHealth;
     }
 
@@ -50,7 +52,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         invulnerableUntil = Time.time + invulnerabilityTime;
 
         Debug.Log($"Player levou {amount} de dano. Vida: {health}");
-
+        if (flash != null) flash.Flash();
         float dirX = transform.position.x >= sourcePosition.x ? 1f : -1f;
 
         if (health <= 0)

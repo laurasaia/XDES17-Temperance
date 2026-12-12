@@ -54,6 +54,7 @@ GameObject:
   - component: {fileID: 8122506748078283021}
   - component: {fileID: 2899870378534470216}
   - component: {fileID: 1854467237468346300}
+  - component: {fileID: 2447638255792578744}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -322,7 +323,7 @@ MonoBehaviour:
   maxHealth: 12
   invulnerabilityTime: 1
   hurtDuration: 0.3
-  knockback: {x: 4, y: 5}
+  knockback: {x: 3, y: 4}
   restartDelay: 1.5
 --- !u!114 &945332202836473417
 MonoBehaviour:
@@ -415,6 +416,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209940a73f8bcca43888f101c570c00a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+--- !u!114 &2447638255792578744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4164194383566927734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65cb4c30f97594e4887d9cfe4b580581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 0.23529412, b: 0.23529412, a: 1}
+  flashTime: 0.08
+  flashes: 2
 --- !u!1 &5878139034060829266
 GameObject:
   m_ObjectHideFlags: 0
