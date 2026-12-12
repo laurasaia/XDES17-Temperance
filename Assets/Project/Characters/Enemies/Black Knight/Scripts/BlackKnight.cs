@@ -28,6 +28,14 @@ public class BlackKnight : MonoBehaviour, IDamageable
     [SerializeField] private LayerMask groundLayer;   // Ground
     public bool IsDead => dead;
 
+    [Header("Roll")]
+    [SerializeField] private float rollTriggerDistance = 1.2f;
+    [SerializeField] private float rollSpeed = 6f;
+    [SerializeField] private float rollCooldown = 4f;
+    [SerializeField] private float attackCooldownAfterRoll = 1.5f;
+    private float noAttackUntil;
+    private float nextRoll;
+
     [Header("Combate")]
     [SerializeField] private float sightRange = 7f;
     [SerializeField] private Transform attackHitbox;
@@ -63,6 +71,7 @@ public class BlackKnight : MonoBehaviour, IDamageable
     private const string runAnim = "BK_weapon_run";
     private const string hurtAnim = "BK_weapon_hurt";
     private const string deathAnim = "BK_death";
+    private const string rollAnim = "BK_weapon_roll";
 
     private Animator anim;
     private Rigidbody2D rb;
@@ -106,6 +115,14 @@ public class BlackKnight : MonoBehaviour, IDamageable
 
         Face(dx >= 0 ? 1 : -1);
 
+        // Pós-roll: sem atacar, só se aproxima ou fica em guarda
+        if (Time.time < noAttackUntil)
+        {
+            if (dist > 1.2f) Approach(dist);
+            else Stop(idleAnim);
+            return;
+        }
+
         int pick = PickCombo(dist);
         if (pick >= 0)
         {
@@ -145,7 +162,7 @@ public class BlackKnight : MonoBehaviour, IDamageable
 
         for (int i = 0; i < c.clips.Length; i++)
         {
-            if (player != null) Face(player.position.x >= transform.position.x ? 1 : -1);
+            if (i == 0 && player != null) Face(player.position.x >= transform.position.x ? 1 : -1);
 
             float speed = c.clips[i] == chaseClip ? chaseClipSpeed : 0f;
             yield return Play(c.clips[i], speed);
@@ -163,8 +180,9 @@ public class BlackKnight : MonoBehaviour, IDamageable
         yield return WaitFacing(c.recovery);
         busy = false;
     }
-    // Espera olhando para o player, para ele virar mesmo durante as pausas
-    // Espera olhando para o player, mas só vira depois de um pequeno delay
+
+    // Espera olhando para o player, mas só vira depois de um pequeno delay.
+    // Se o player está colado atrás, rola para o lado que está olhando.
     private IEnumerator WaitFacing(float time)
     {
         behindTimer = 0f;
@@ -172,9 +190,16 @@ public class BlackKnight : MonoBehaviour, IDamageable
         {
             if (player != null)
             {
-                int want = player.position.x >= transform.position.x ? 1 : -1;
+                float dx = player.position.x - transform.position.x;
+                int want = dx >= 0 ? 1 : -1;
                 if (want != dir)
                 {
+                    if (Mathf.Abs(dx) <= rollTriggerDistance && Time.time >= nextRoll)
+                    {
+                        yield return Roll();
+                        yield break;
+                    }
+
                     behindTimer += Time.deltaTime;
                     if (behindTimer >= turnDelay) { Face(want); behindTimer = 0f; }
                 }
@@ -182,6 +207,26 @@ public class BlackKnight : MonoBehaviour, IDamageable
             }
             yield return null;
         }
+    }
+
+    // Rola na direção em que está olhando (sem virar o corpo)
+    private IEnumerator Roll()
+    {
+        nextRoll = Time.time + rollCooldown;
+        anim.Play(rollAnim, 0, 0f);
+        yield return null;
+
+        float timeout = 2f;
+        while (timeout > 0f && anim.GetCurrentAnimatorStateInfo(0).IsName(rollAnim) &&
+               anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+        {
+            rb.linearVelocity = new Vector2(dir * rollSpeed, rb.linearVelocity.y);
+            timeout -= Time.deltaTime;
+            yield return null;
+        }
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        Stop(idleAnim);
+        noAttackUntil = Time.time + attackCooldownAfterRoll;
     }
 
     void OnCollisionStay2D(Collision2D c)
@@ -251,11 +296,13 @@ public class BlackKnight : MonoBehaviour, IDamageable
         Run();
     }
 
-        // Cai do céu (fall_light em loop) e aterrissa (land) antes de lutar
+    // Cai do céu (fall_light em loop) e aterrissa (land) antes de lutar
     public void SpawnFromSky()
     {
         StartCoroutine(SkyRoutine());
     }
+
+    public void SetSight(float range) { sightRange = range; }
 
     private IEnumerator SkyRoutine()
     {

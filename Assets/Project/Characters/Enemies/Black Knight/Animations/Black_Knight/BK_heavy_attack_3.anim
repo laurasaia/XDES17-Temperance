@@ -31,7 +31,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -40,7 +40,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.4
+        time: 0.6666667
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -70,7 +70,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.95
         inSlope: 0
         outSlope: 0
@@ -100,7 +100,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.34
         inSlope: 0
         outSlope: 0
@@ -130,7 +130,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.4
         inSlope: 0
         outSlope: 0
@@ -160,7 +160,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.6
         inSlope: 0
         outSlope: 0
@@ -189,21 +189,21 @@ AnimationClip:
       value: {fileID: 1767015078, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.26666668
       value: {fileID: -1750954335, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
-    - time: 0.33333334
-      value: {fileID: -695052545, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
-    - time: 0.4
-      value: {fileID: -1832909927, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
-    - time: 0.46666667
-      value: {fileID: -1324963910, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
-    - time: 0.53333336
-      value: {fileID: 1278283058, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.6
-      value: {fileID: 1870975956, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
+      value: {fileID: -695052545, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.6666667
-      value: {fileID: 2012683774, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
+      value: {fileID: -1832909927, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.73333335
-      value: {fileID: 1288649902, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
+      value: {fileID: -1324963910, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.8
+      value: {fileID: 1278283058, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
+    - time: 0.8666667
+      value: {fileID: 1870975956, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
+    - time: 0.93333334
+      value: {fileID: 2012683774, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
+    - time: 1
+      value: {fileID: 1288649902, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
+    - time: 1.0666667
       value: {fileID: -956795103, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     attribute: m_Sprite
     path: 
@@ -296,7 +296,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.8666667
+    m_StopTime: 1.1333334
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -326,7 +326,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -335,7 +335,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.4
+        time: 0.6666667
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -365,7 +365,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.95
         inSlope: 0
         outSlope: 0
@@ -395,7 +395,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.34
         inSlope: 0
         outSlope: 0
@@ -425,7 +425,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.4
         inSlope: 0
         outSlope: 0
@@ -455,7 +455,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.33333334
+        time: 0.6
         value: 0.6
         inSlope: 0
         outSlope: 0

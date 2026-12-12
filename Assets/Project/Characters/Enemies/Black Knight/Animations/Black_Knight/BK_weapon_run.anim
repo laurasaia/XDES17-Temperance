@@ -126,7 +126,7 @@ AnimationClip:
       value: {fileID: -334787923, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.06666667
       value: {fileID: -1153320237, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
-    - time: 0.13333334
+    - time: 0.2
       value: {fileID: 1871800256, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.2
       value: {fileID: -184350046, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
@@ -140,7 +140,7 @@ AnimationClip:
       value: {fileID: -125443191, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.53333336
       value: {fileID: -99010525, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
-    - time: 0.6
+    - time: 0.53333336
       value: {fileID: -243301080, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}
     - time: 0.6666667
       value: {fileID: 1974213510, guid: 6a59ce8e757dafe429f1182cf98b33b0, type: 3}

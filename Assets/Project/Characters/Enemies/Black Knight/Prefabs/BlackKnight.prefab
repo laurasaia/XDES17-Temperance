@@ -216,7 +216,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.602, y: -1.97, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6281233987569851182}
@@ -339,8 +339,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.03836453, y: 0.4744737}
-  m_Size: {x: 0.48081756, y: 0.8359504}
+  m_Offset: {x: -0.08730873, y: 0.40213627}
+  m_Size: {x: 0.63271874, y: 0.6418681}
   m_Direction: 0
 --- !u!50 &8107659906040196437
 Rigidbody2D:
@@ -381,14 +381,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1598627b5ed334f8fb287e9ef73e1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlackKnight
-  maxHealth: 40
+  maxHealth: 30
   contactDamage: 1
   chaseSpeed: 3
   spriteFacesRight: 1
-  turnDelay: 0.3
+  turnDelay: 0.5
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  rollTriggerDistance: 1.2
+  rollSpeed: 4
+  rollCooldown: 4
+  attackCooldownAfterRoll: 1.5
   sightRange: 7
   attackHitbox: {fileID: 6281233987569851182}
   attackHitbox2: {fileID: 8781587286212478718}
@@ -398,10 +402,10 @@ MonoBehaviour:
     - BK_heavy_attack_2
     - BK_attack_4
     minRange: 0
-    maxRange: 1.5
+    maxRange: 1.7
     gapBetween: 0
-    recovery: 2
-    cooldown: 5
+    recovery: 2.5
+    cooldown: 8
   - name: 'B: heavy1 > heavy3'
     clips:
     - BK_heavy_attack_1
@@ -409,38 +413,38 @@ MonoBehaviour:
     minRange: 0
     maxRange: 1.5
     gapBetween: 0
-    recovery: 2
-    cooldown: 5
+    recovery: 2.5
+    cooldown: 6
   - name: 'C: attack3'
     clips:
     - BK_attack_3
     minRange: 0
-    maxRange: 1.5
+    maxRange: 1.4
     gapBetween: 0
-    recovery: 1
-    cooldown: 0
+    recovery: 1.5
+    cooldown: 5
   - name: 'D: attack4 solo'
     clips:
     - BK_attack_4
-    minRange: 1.5
+    minRange: 0
     maxRange: 3
     gapBetween: 0
-    recovery: 1
+    recovery: 1.5
     cooldown: 10
   - name: 'E: weapon art'
     clips:
     - BK_weapon_art
     minRange: 0
-    maxRange: 2
+    maxRange: 1.6
     gapBetween: 0
-    recovery: 2
-    cooldown: 10
+    recovery: 2.5
+    cooldown: 15
   chaseClip: BK_weapon_art
-  chaseClipSpeed: 0.7
+  chaseClipSpeed: 0.2
   chaseStopDistance: 0.6
-  stepTime: 0.6
-  pauseTime: 0.8
-  farRange: 5
+  stepTime: 3
+  pauseTime: 0.4
+  farRange: 4
 --- !u!114 &1483847245947088304
 MonoBehaviour:
   m_ObjectHideFlags: 0
