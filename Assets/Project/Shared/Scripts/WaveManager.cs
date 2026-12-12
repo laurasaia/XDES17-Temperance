@@ -6,11 +6,11 @@ public class WaveManager : MonoBehaviour
 {
     [SerializeField] private DevilBoss boss;
     [SerializeField] private BlackKnight knightPrefab;
-    [SerializeField] private Transform[] spawnPoints;       // posições no alto da arena
+    [SerializeField] private Transform[] spawnPoints;          // posições no alto da arena
     [SerializeField] private int[] waveSizes = { 2, 3, 3, 4 }; // depois da última, repete a última
     [SerializeField] private float startDelay = 3f;
     [SerializeField] private float betweenWaves = 2f;
-    [SerializeField] private float spawnInterval = 0.6f;
+    [SerializeField] private float extraOffsetX = 1.2f;        // afastamento quando há mais cavaleiros que pontos
 
     private readonly List<BlackKnight> alive = new List<BlackKnight>();
 
@@ -26,14 +26,17 @@ public class WaveManager : MonoBehaviour
             int size = waveSizes[Mathf.Min(wave, waveSizes.Length - 1)];
             alive.Clear();
 
-            for (int i = 0; i < size && !boss.IsDead; i++)
+            // Todos nascem no mesmo frame
+            for (int i = 0; i < size; i++)
             {
                 Transform p = spawnPoints[i % spawnPoints.Length];
-                BlackKnight k = Instantiate(knightPrefab, p.position, Quaternion.identity);
+                Vector3 offset = new Vector3((i / spawnPoints.Length) * extraOffsetX, 0f, 0f);
+
+                BlackKnight k = Instantiate(knightPrefab, p.position + offset, Quaternion.identity);
                 k.SpawnFromSky();
                 alive.Add(k);
-                yield return new WaitForSeconds(spawnInterval);
             }
+            yield return null;
 
             // espera todos morrerem
             while (!boss.IsDead && alive.Exists(k => k != null && !k.IsDead))
