@@ -93,4 +93,16 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+    public void Respawn(Vector3 position)
+    {
+        CancelInvoke(nameof(Restart));
+        IsDead = false;
+        health = maxHealth;
+        savedHealth = maxHealth;
+        invulnerableUntil = Time.time + invulnerabilityTime;
+        hurtUntil = 0f;
+        transform.position = position;
+        rb.linearVelocity = Vector2.zero;
+    }
 }

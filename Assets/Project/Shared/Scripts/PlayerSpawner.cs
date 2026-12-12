@@ -14,9 +14,16 @@ public class PlayerSpawner : MonoBehaviour
             if (sp.isDefault && target == null) target = sp;
         }
 
-        if (target != null)
+        Vector3? pos = null;
+        if (target != null) pos = target.transform.position;
+
+        // Checkpoint forte (ilha do boss): vale após a morte, na mesma cena
+        if (Checkpoint.PersistentValidHere)
+            pos = Checkpoint.Persistent;
+
+        if (pos.HasValue)
         {
-            player.transform.position = target.transform.position;
+            player.transform.position = pos.Value;
             var rb = player.GetComponent<Rigidbody2D>();
             if (rb != null) rb.linearVelocity = Vector2.zero;
         }
