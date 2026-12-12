@@ -470,8 +470,8 @@ MonoBehaviour:
   title: {fileID: 576561766}
   card: {fileID: 416921574}
   nextScene: The Devil
-  fadeTime: 0.3
-  titleHold: 3
+  fadeTime: 1
+  titleHold: 2
   cardHold: 3
 --- !u!4 &1572496728
 Transform:

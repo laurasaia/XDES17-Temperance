@@ -29,5 +29,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Project/Levels/The Devil/Scenes/The Devil.unity
     guid: 887e15cf32607a04f9257d7c1ab61022
+  - enabled: 1
+    path: Assets/Project/Levels/The Star/Scenes/The Star.unity
+    guid: 98e7a3819c38d7641b17933cf234c6b1
+  - enabled: 1
+    path: Assets/Project/Scenes/Intro Star.unity
+    guid: 2e20d9328b4c3a44890fa71754b3aa5b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
