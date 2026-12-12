@@ -34245,7 +34245,7 @@ Transform:
   m_GameObject: {fileID: 770711674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.7688904, y: 78.39878, z: -10}
+  m_LocalPosition: {x: 5.74889, y: 78.13878, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34448,7 +34448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &797457644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38454,11 +38454,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 103326336142193665, guid: 8b87a706983cba54db974b36b078facb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.58
+      value: -7.6
       objectReference: {fileID: 0}
     - target: {fileID: 103326336142193665, guid: 8b87a706983cba54db974b36b078facb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 75.96
+      value: 75.7
       objectReference: {fileID: 0}
     - target: {fileID: 103326336142193665, guid: 8b87a706983cba54db974b36b078facb, type: 3}
       propertyPath: m_LocalPosition.z
@@ -122106,23 +122106,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f694b552dc5a1e547a01bad94b22154a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLedgeGrab
-  wallLayer:
-    m_Bits: 64
-  chestOffset: {x: 0.4, y: 0.2}
-  headOffset: {x: 0.4, y: 0.9}
-  checkRadius: 0.1
-  introTime: 0.3
-  climbPush: 2.5
-  climbForce: 11
-  regrabCooldown: 0.3
-  rb: {fileID: 0}
-  movement: {fileID: 0}
-  playerJump: {fileID: 0}
-  health: {fileID: 0}
-  originalGravity: 0
-  grabTime: 0
-  nextGrabTime: 0
-  <IsHanging>k__BackingField: 0
 --- !u!1 &2051031422
 GameObject:
   m_ObjectHideFlags: 0
@@ -123514,11 +123497,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 144836841204195327, guid: 3d1326851216f1448a6fb4489d10e9d3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.76889
+      value: 5.74889
       objectReference: {fileID: 0}
     - target: {fileID: 144836841204195327, guid: 3d1326851216f1448a6fb4489d10e9d3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 78.39878
+      value: 78.13878
       objectReference: {fileID: 0}
     - target: {fileID: 3275732677454056525, guid: 3d1326851216f1448a6fb4489d10e9d3, type: 3}
       propertyPath: m_LocalPosition.x

@@ -9,6 +9,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private Vector2 knockback = new Vector2(4f, 5f);
     [SerializeField] private float restartDelay = 1.5f;
 
+    private static int savedHealth = -1;   // -1 = vida cheia; sobrevive à troca de cena
+
     private Rigidbody2D rb;
     private int health;
     private int lastDamage;
@@ -21,17 +23,27 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public bool IsHurt => Time.time < hurtUntil;
     public bool IsDead { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatic() => savedHealth = -1;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        flash = GetComponentInChildren<HitFlash>(); 
-        health = maxHealth;
+        flash = GetComponentInChildren<HitFlash>();
+        health = savedHealth < 0 ? maxHealth : Mathf.Min(savedHealth, maxHealth);
     }
 
     void Update()
     {
         // Terminou a janela de invulnerabilidade: o próximo dano conta normalmente
         if (Time.time >= invulnerableUntil) lastDamage = 0;
+    }
+
+    // Cura total (usada pela carta da Estrela)
+    public void FullHeal()
+    {
+        health = maxHealth;
+        savedHealth = maxHealth;
     }
 
     public void TakeDamage(int amount) => TryTakeDamage(amount, transform.position);
@@ -44,11 +56,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         if (IsDead) return false;
 
-        // Durante a invulnerabilidade, só passa dano MAIOR que o último recebido
-        if (Time.time < invulnerableUntil && amount <= lastDamage) return false;
+        // Durante a invulnerabilidade, nenhum dano entra
+        if (Time.time < invulnerableUntil) return false;
 
         lastDamage = amount;
         health -= amount;
+        savedHealth = Mathf.Max(health, 0);
         invulnerableUntil = Time.time + invulnerabilityTime;
 
         Debug.Log($"Player levou {amount} de dano. Vida: {health}");
@@ -58,6 +71,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (health <= 0)
         {
             IsDead = true;
+            savedHealth = -1;   // ao renascer, volta com vida cheia
             rb.linearVelocity = Vector2.zero;
 
             if (CameraShake.Instance != null) CameraShake.Instance.ShakeHeavy(dirX);

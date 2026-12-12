@@ -125,15 +125,14 @@ public class Slime : MonoBehaviour, IDamageable, IKnockbackable
         }
     }
 
-    // Contato fraco; durante o ataque só vale a hitbox
+    // Contato causa dano sempre, inclusive durante o ataque
     void OnCollisionStay2D(Collision2D collision)
     {
-        if (state == State.Dead || state == State.Attack) return;
+        if (state == State.Dead) return;
 
         PlayerHealth p = collision.collider.GetComponentInParent<PlayerHealth>();
         if (p != null && contactDamage > 0) p.TakeDamage(contactDamage, transform.position);
     }
-
     public void ApplyKnockback(Vector2 velocity)
     {
         if (state == State.Dead) return;

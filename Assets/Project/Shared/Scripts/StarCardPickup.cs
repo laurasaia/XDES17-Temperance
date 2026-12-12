@@ -8,6 +8,7 @@ public class StarCardPickup : MonoBehaviour
     [SerializeField] private float flyTime = 0.8f;
     [SerializeField] private InteractPrompt prompt;
     [SerializeField] private float holdAfterPickup = 1f;
+    [SerializeField] private bool healOnPickup = false;
 
     [Header("Flutuar")]
     [SerializeField] private float bobHeight = 0.1f;
@@ -82,6 +83,11 @@ public class StarCardPickup : MonoBehaviour
         }
 
         if (CardHud.Instance != null) CardHud.Instance.Show();
+        if (healOnPickup)
+        {
+            var hp = FindAnyObjectByType<PlayerHealth>();
+            if (hp != null) hp.FullHeal();
+        }
         if (CameraShake.Instance != null) CameraShake.Instance.ShakeLight();
         GetComponent<SpriteRenderer>().enabled = false;
 

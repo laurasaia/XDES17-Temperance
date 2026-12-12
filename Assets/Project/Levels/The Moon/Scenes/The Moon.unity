@@ -499,6 +499,7 @@ MonoBehaviour:
   flyTime: 0.8
   prompt: {fileID: 377305535}
   holdAfterPickup: 1
+  healOnPickup: 1
   bobHeight: 0.1
   bobSpeed: 2
   gateToOpen: {fileID: 0}
@@ -20320,6 +20321,7 @@ MonoBehaviour:
   flyTime: 0.8
   prompt: {fileID: 1674565543}
   holdAfterPickup: 1
+  healOnPickup: 1
   bobHeight: 0.1
   bobSpeed: 2
   gateToOpen: {fileID: 1695258008}

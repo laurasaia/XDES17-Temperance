@@ -14,6 +14,8 @@ public class Mimic : MonoBehaviour, IDamageable, IKnockbackable
     [SerializeField] private float interactRange = 1.5f;
     [SerializeField] private float openPause = 0.5f;
     [SerializeField] private InteractPrompt prompt;
+    [SerializeField] private string closedLayer = "Ground";   // layer enquanto é só um baú
+    private int enemyLayer;
 
     [Header("Movimento")]
     [SerializeField] private float patrolSpeed = 1f; // 0 = fica parado até ver o player
@@ -82,6 +84,7 @@ public class Mimic : MonoBehaviour, IDamageable, IKnockbackable
         sr = GetComponent<SpriteRenderer>();
         flash = GetComponent<HitFlash>();
         health = maxHealth;
+        enemyLayer = gameObject.layer;
     }
 
     void Start()
@@ -93,6 +96,7 @@ public class Mimic : MonoBehaviour, IDamageable, IKnockbackable
             playerHealth = p;
         }
 
+        gameObject.layer = LayerMask.NameToLayer(closedLayer);
         PlayAnim(idleClosedAnim, true);
     }
 
@@ -183,13 +187,13 @@ public class Mimic : MonoBehaviour, IDamageable, IKnockbackable
     // Mordida: o corpo é a hitbox, só fere enquanto biteActive; fora disso, dano de contato fraco
     void OnCollisionStay2D(Collision2D collision)
     {
-        if (!IsActive || state == State.Lick || state == State.Hurt) return;
+        if (!IsActive) return;   // fechado, transformando ou morto: sem dano
 
         PlayerHealth p = collision.collider.GetComponentInParent<PlayerHealth>();
         if (p == null) return;
 
         if (biteActive) p.TakeDamage(biteDamage, transform.position);
-        else if (state != State.Bite && contactDamage > 0) p.TakeDamage(contactDamage, transform.position);
+        else if (contactDamage > 0) p.TakeDamage(contactDamage, transform.position);
     }
 
     public void ApplyKnockback(Vector2 velocity)
@@ -227,6 +231,7 @@ public class Mimic : MonoBehaviour, IDamageable, IKnockbackable
     private IEnumerator Awaken()
     {
         state = State.Awakening;
+        gameObject.layer = enemyLayer;
         if (prompt != null) prompt.Hide();
         
         PlayAnim(openingAnim, true);

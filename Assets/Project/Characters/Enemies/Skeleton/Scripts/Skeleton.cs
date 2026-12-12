@@ -144,14 +144,15 @@ public class Skeleton : MonoBehaviour, IDamageable, IKnockbackable
         }
     }
 
+    // Contato causa dano sempre, inclusive durante Attack e React
     void OnCollisionStay2D(Collision2D collision)
     {
-        if (state == State.Dead || state == State.Attack || state == State.React) return;
+        if (state == State.Dead) return;
 
         PlayerHealth p = collision.collider.GetComponentInParent<PlayerHealth>();
         if (p != null && contactDamage > 0) p.TakeDamage(contactDamage, transform.position);
     }
-
+    
     public void ApplyKnockback(Vector2 velocity)
     {
         if (state == State.Dead) return;
