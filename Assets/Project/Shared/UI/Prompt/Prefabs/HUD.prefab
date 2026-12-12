@@ -1081,9 +1081,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 80, y: -150}
-  m_SizeDelta: {x: 80, y: 70}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 83.4, y: -109.2}
+  m_SizeDelta: {x: 73, y: 57}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1011590192327986687
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1690,6 +1690,11 @@ MonoBehaviour:
   stages:
   - {fileID: 8473866954013550209, guid: ee7c9147ba339e949942b75ec4da56c9, type: 3}
   - {fileID: -2285876516895942323, guid: 66d5264d93f636c45a75f0b0cde3c26d, type: 3}
+  - {fileID: 5859980675199381528, guid: 6835cd7a51b80b04aa6240258a307034, type: 3}
+  stageSizes:
+  - {x: 73, y: 57}
+  - {x: 73, y: 85}
+  - {x: 73, y: 113}
 --- !u!1 &7085254206562469179
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class StarCardPickup : MonoBehaviour
 {
@@ -12,13 +13,21 @@ public class StarCardPickup : MonoBehaviour
     [SerializeField] private float bobHeight = 0.1f;
     [SerializeField] private float bobSpeed = 2f;
 
+    [Header("Bloqueio")]
+    [SerializeField] private GameObject gateToOpen;
+
     [Header("Efeitos ao pegar")]
     [SerializeField] private bool playActIntro = true;      // desmarque na carta final
-    [SerializeField] private AudioClip firstTrack;          // toca por firstDuration
+    [SerializeField] private AudioClip firstTrack;          // toca até o fim
     [SerializeField] private AudioClip finalTrack;          // música definitiva depois
+    [SerializeField] private float musicSilence = 1f;       // pausa antes da faixa da carta
 
-    [SerializeField] private float musicSilence = 1f;   // pausa antes da faixa da carta
+    [Header("Fim the devil")]
+    [SerializeField] private string nextScene = "";         // vazio = não troca de cena
+    [SerializeField] private float musicFadeOut = 3f;
+    [SerializeField] private float waitBeforeScene = 3f;
 
+    
     private PlayerInventory player;
     private bool collected;
     private Vector3 basePos;
@@ -65,6 +74,8 @@ public class StarCardPickup : MonoBehaviour
                 target = cam.ScreenToWorldPoint(screen);
             }
 
+            if (gateToOpen != null) gateToOpen.SetActive(false);
+
             transform.position = Vector3.Lerp(start, target, k);
             transform.localScale = Vector3.one * Mathf.Lerp(1f, 0.5f, k);
             yield return null;
@@ -82,6 +93,15 @@ public class StarCardPickup : MonoBehaviour
 
         if (playActIntro && ActIntroOverlay.Instance != null)
             yield return ActIntroOverlay.Instance.Play();
+
+        // Fim de fase: música some com fade e carrega a próxima cena
+        if (!string.IsNullOrEmpty(nextScene))
+        {
+            if (MusicManager.Instance != null) MusicManager.Instance.PlayTrack(null, musicFadeOut);
+            yield return new WaitForSeconds(waitBeforeScene);
+            SceneManager.LoadScene(nextScene);
+            yield break;
+        }
 
         gameObject.SetActive(false);
     }
