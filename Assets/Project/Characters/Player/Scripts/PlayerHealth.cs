@@ -64,7 +64,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         savedHealth = Mathf.Max(health, 0);
         invulnerableUntil = Time.time + invulnerabilityTime;
 
-        Debug.Log($"Player levou {amount} de dano. Vida: {health}");
+        Debug.Log($"[DANO] {amount} | origem={sourcePosition} | vida={health} | t={Time.time:F2}\n" +
+          System.Environment.StackTrace);
         if (flash != null) flash.Flash();
         float dirX = transform.position.x >= sourcePosition.x ? 1f : -1f;
 

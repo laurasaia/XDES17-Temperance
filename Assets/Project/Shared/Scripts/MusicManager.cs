@@ -46,36 +46,42 @@ public class MusicManager : MonoBehaviour
         source.playOnAwake = false;
         source.spatialBlend = 0f;
     }
+
     void OnDestroy()
     {
         if (Instance == this) Instance = null;
     }
 
     // Troca a música: fade out, silêncio, fade in. clip = null apenas silencia.
+    // Se a mesma faixa já está tocando, não faz nada (não reinicia ao morrer/renascer).
     public void PlayTrack(AudioClip clip, float fadeOut = 1.5f, float silence = 0f,
                           float fadeIn = 2f, float volume = -1f)
     {
+        if (clip != null && source != null && source.clip == clip && source.isPlaying) return;
+
         if (routine != null) StopCoroutine(routine);
         finalClipMarker = null;
         routine = StartCoroutine(Run(Change(clip, fadeOut, silence, fadeIn, volume < 0f ? defaultVolume : volume)));
     }
 
-    // Toca "first" até o fim e depois troca para "second"
+    // Toca "first" (até o fim, ou até maxFirstDuration segundos) e depois troca para "second"
     public void PlaySequence(AudioClip first, AudioClip second,
-                             float fadeOut = 1.5f, float silence = 0f, float fadeIn = 2f)
+                             float fadeOut = 1.5f, float silence = 0f, float fadeIn = 2f,
+                             float maxFirstDuration = 0f)
     {
         if (routine != null) StopCoroutine(routine);
         finalClipMarker = second;
-        routine = StartCoroutine(Run(Sequence(first, second, fadeOut, silence, fadeIn)));
+        routine = StartCoroutine(Run(Sequence(first, second, fadeOut, silence, fadeIn, maxFirstDuration)));
     }
 
     private IEnumerator Sequence(AudioClip first, AudioClip second,
-                                 float fadeOut, float silence, float fadeIn)
+                                 float fadeOut, float silence, float fadeIn, float maxFirstDuration)
     {
         yield return Change(first, fadeOut, silence, fadeIn, defaultVolume);
 
-        // Espera a faixa terminar (menos o fade out da troca)
+        // Espera a faixa terminar (menos o fade out da troca), limitada pelo tempo máximo
         float wait = first != null ? Mathf.Max(0f, first.length - fadeIn - fadeOut) : 0f;
+        if (maxFirstDuration > 0f) wait = Mathf.Min(wait, maxFirstDuration);
         yield return new WaitForSeconds(wait);
 
         yield return Change(second, fadeOut, silence, fadeIn, defaultVolume);

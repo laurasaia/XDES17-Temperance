@@ -819,17 +819,20 @@ MonoBehaviour:
   flyTime: 0.8
   prompt: {fileID: 654342246}
   holdAfterPickup: 1
-  healOnPickup: 1
   bobHeight: 0.1
   bobSpeed: 2
-  gateToOpen: {fileID: 0}
   playActIntro: 0
+  healOnPickup: 1
   firstTrack: {fileID: 0}
   finalTrack: {fileID: 0}
   musicSilence: 1
+  firstTrackMaxTime: 10
+  gateToOpen: {fileID: 0}
+  wallsToClose: []
   nextScene: Intro Star
   musicFadeOut: 3
   waitBeforeScene: 3
+  cardId: star3
 --- !u!212 &541138144
 SpriteRenderer:
   serializedVersion: 3
@@ -3576,7 +3579,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7329961236157219840, guid: 8b87a706983cba54db974b36b078facb, type: 3}
       propertyPath: damage
-      value: 6
+      value: 60
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

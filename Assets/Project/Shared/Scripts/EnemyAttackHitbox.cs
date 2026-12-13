@@ -23,6 +23,7 @@ public class EnemyAttackHitbox : MonoBehaviour
         PlayerHealth p = other.GetComponentInParent<PlayerHealth>();
         if (p == null) return;
 
+        Debug.Log($"[HITBOX] {name} raiz={transform.root.name} enabled={GetComponent<BoxCollider2D>().enabled} pos={transform.position}", this);
         // Só considera o golpe gasto se o dano realmente entrou
         if (p.TryTakeDamage(damage, transform.position))
             hitThisSwing = true;
