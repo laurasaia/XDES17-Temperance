@@ -39,6 +39,19 @@ public class CardHud : MonoBehaviour
         Apply();
     }
 
+    // Esconde só o ícone (a contagem continua), ex.: enquanto a carta voa para fora da HUD
+    public void Hide()
+    {
+        cardIcon.enabled = false;
+    }
+
+    // Entrega definitiva: zera a contagem e some da HUD
+    public void Consume()
+    {
+        collected = 0;
+        cardIcon.enabled = false;
+    }
+
     private void Apply()
     {
         cardIcon.enabled = collected > 0;

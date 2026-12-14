@@ -20,6 +20,7 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         if (health != null && (health.IsHurt || health.IsDead))
         {
             IsAttacking = false;

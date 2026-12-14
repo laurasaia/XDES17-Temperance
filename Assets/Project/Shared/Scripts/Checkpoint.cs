@@ -1,18 +1,22 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Checkpoint : MonoBehaviour
 {
-    public static Vector2 Current { get; private set; }
-    public static bool HasCheckpoint { get; private set; }
+    // Um checkpoint comum por cena: sair e voltar não perde o da outra cena
+    private static readonly Dictionary<string, Vector2> byScene = new Dictionary<string, Vector2>();
 
-    // Checkpoint "forte": vale também depois da morte
-    public static Vector2 Persistent { get; private set; }
-    public static bool HasPersistent { get; private set; }
-    private static string persistentScene;
+    public static bool HasCheckpoint => byScene.ContainsKey(SceneManager.GetActiveScene().name);
+    public static Vector2 Current =>
+        byScene.TryGetValue(SceneManager.GetActiveScene().name, out var p) ? p : Vector2.zero;
 
-    public static bool PersistentValidHere =>
-        HasPersistent && persistentScene == SceneManager.GetActiveScene().name;
+    // Checkpoint "forte": vale também depois da morte (um por cena também)
+    private static readonly Dictionary<string, Vector2> persistentByScene = new Dictionary<string, Vector2>();
+
+    public static bool PersistentValidHere => persistentByScene.ContainsKey(SceneManager.GetActiveScene().name);
+    public static Vector2 Persistent =>
+        persistentByScene.TryGetValue(SceneManager.GetActiveScene().name, out var p) ? p : Vector2.zero;
 
     [SerializeField] private bool setOnStart = false;
     [SerializeField] private bool persistAfterDeath = false;
@@ -21,19 +25,16 @@ public class Checkpoint : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatic()
     {
-        HasCheckpoint = false;
-        HasPersistent = false;
-        persistentScene = null;
+        byScene.Clear();
+        persistentByScene.Clear();
     }
 
-    // Usado pelo espelho: grava checkpoint comum e forte
+    // Usado pelo espelho: grava checkpoint comum e forte na cena atual
     public static void SetPersistent(Vector2 pos)
     {
-        Current = pos;
-        HasCheckpoint = true;
-        Persistent = pos;
-        HasPersistent = true;
-        persistentScene = SceneManager.GetActiveScene().name;
+        string scene = SceneManager.GetActiveScene().name;
+        byScene[scene] = pos;
+        persistentByScene[scene] = pos;
     }
 
     void Start()
@@ -49,15 +50,10 @@ public class Checkpoint : MonoBehaviour
 
     private void Set()
     {
-        Current = (Vector2)transform.position + respawnOffset;
-        HasCheckpoint = true;
-
-        if (persistAfterDeath)
-        {
-            Persistent = Current;
-            HasPersistent = true;
-            persistentScene = SceneManager.GetActiveScene().name;
-        }
+        string scene = SceneManager.GetActiveScene().name;
+        Vector2 pos = (Vector2)transform.position + respawnOffset;
+        byScene[scene] = pos;
+        if (persistAfterDeath) persistentByScene[scene] = pos;
     }
 
     void OnDrawGizmos()
