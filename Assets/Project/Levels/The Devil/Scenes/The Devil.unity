@@ -6264,22 +6264,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1228767913532712375, guid: 7c445252072c7c34895ee64bf1fef440, type: 3}
-      propertyPath: combos.Array.data[0].recovery
-      value: 2.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1228767913532712375, guid: 7c445252072c7c34895ee64bf1fef440, type: 3}
-      propertyPath: combos.Array.data[1].recovery
-      value: 2.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1228767913532712375, guid: 7c445252072c7c34895ee64bf1fef440, type: 3}
-      propertyPath: combos.Array.data[2].recovery
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1228767913532712375, guid: 7c445252072c7c34895ee64bf1fef440, type: 3}
-      propertyPath: combos.Array.data[4].recovery
-      value: 2.2
-      objectReference: {fileID: 0}
     - target: {fileID: 4635000107929904447, guid: 7c445252072c7c34895ee64bf1fef440, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.36

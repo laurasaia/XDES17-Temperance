@@ -392,7 +392,7 @@ MonoBehaviour:
   rollTriggerDistance: 1.2
   rollSpeed: 4
   rollCooldown: 4
-  attackCooldownAfterRoll: 1.5
+  attackCooldownAfterRoll: 1
   sightRange: 7
   attackHitbox: {fileID: 6281233987569851182}
   attackHitbox2: {fileID: 8781587286212478718}
@@ -404,7 +404,7 @@ MonoBehaviour:
     minRange: 0
     maxRange: 1.7
     gapBetween: 0
-    recovery: 2.5
+    recovery: 2
     cooldown: 8
   - name: 'B: heavy1 > heavy3'
     clips:
@@ -413,7 +413,7 @@ MonoBehaviour:
     minRange: 0
     maxRange: 1.5
     gapBetween: 0
-    recovery: 2.5
+    recovery: 2
     cooldown: 6
   - name: 'C: attack3'
     clips:
@@ -437,7 +437,7 @@ MonoBehaviour:
     minRange: 0
     maxRange: 1.6
     gapBetween: 0
-    recovery: 2.5
+    recovery: 2
     cooldown: 15
   chaseClip: BK_weapon_art
   chaseClipSpeed: 0.2
