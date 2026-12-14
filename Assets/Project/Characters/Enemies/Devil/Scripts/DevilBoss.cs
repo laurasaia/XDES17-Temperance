@@ -106,7 +106,9 @@ public class DevilBoss : MonoBehaviour, IDamageable
         {
             health = 0;
             Die();
+            return;
         }
+        if (CameraShake.Instance != null) CameraShake.Instance.ShakeLight();
     }
 
     private void Die()
@@ -114,6 +116,7 @@ public class DevilBoss : MonoBehaviour, IDamageable
         IsDead = true;
         Walking = false;
         StopAllCoroutines();
+        if (CameraShake.Instance != null) CameraShake.Instance.ShakeHeavy();
         PlayAnim("Death", true);
         Collider2D c = GetComponent<Collider2D>();
         if (c != null) c.enabled = false;

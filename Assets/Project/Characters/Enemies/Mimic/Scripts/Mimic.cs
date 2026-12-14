@@ -89,6 +89,12 @@ public class Mimic : MonoBehaviour, IDamageable, IKnockbackable
 
     void Start()
     {
+        if (PlayerInventory.KeyCollected)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
         PlayerHealth p = FindFirstObjectByType<PlayerHealth>();
         if (p != null)
         {
@@ -99,7 +105,7 @@ public class Mimic : MonoBehaviour, IDamageable, IKnockbackable
         gameObject.layer = LayerMask.NameToLayer(closedLayer);
         PlayAnim(idleClosedAnim, true);
     }
-
+    
     void Update()
     {
         // Báu fechado: o player abre com E ou Triangulo

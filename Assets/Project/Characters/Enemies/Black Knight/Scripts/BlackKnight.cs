@@ -84,6 +84,7 @@ public class BlackKnight : MonoBehaviour, IDamageable
     private int health;
     private int dir = 1;
     private bool busy, dead;
+    public bool Attacking { get; private set; }
     private int lastCombo = -1;
     private readonly Dictionary<int, float> readyAt = new Dictionary<int, float>();
 
@@ -165,14 +166,14 @@ public class BlackKnight : MonoBehaviour, IDamageable
             if (i == 0 && player != null) Face(player.position.x >= transform.position.x ? 1 : -1);
 
             float speed = c.clips[i] == chaseClip ? chaseClipSpeed : 0f;
+            Attacking = true;
             yield return Play(c.clips[i], speed);
+            Attacking = false;
+            Stop(idleAnim);          // sai do estado do ataque antes de desligar a hitbox
             SetHitbox(false);
 
             if (i < c.clips.Length - 1)
-            {
-                Stop(idleAnim);
                 yield return WaitFacing(c.gapBetween);
-            }
         }
 
         // Recuperação: janela para o player punir, mas ele continua olhando para você
@@ -242,13 +243,15 @@ public class BlackKnight : MonoBehaviour, IDamageable
         health -= amount;
         if (flash != null) flash.Flash();
         if (health <= 0) { Kill(); return; }
-        // Golpes do player não interrompem combos (armadura); só reage parado
+        if (CameraShake.Instance != null) CameraShake.Instance.ShakeLight();
         if (!busy) StartCoroutine(Hurt());
     }
 
     private IEnumerator Hurt()
     {
         busy = true;
+        Attacking = false;
+        SetHitbox(false);
         Stop(hurtAnim);
         yield return Play(hurtAnim);
         busy = false;
@@ -257,10 +260,12 @@ public class BlackKnight : MonoBehaviour, IDamageable
     private void Kill()
     {
         dead = true;
+        Attacking = false;
         StopAllCoroutines();
+        if (CameraShake.Instance != null) CameraShake.Instance.ShakeHeavy();
         StartCoroutine(Die());
     }
-
+    
     private IEnumerator Die()
     {
         SetHitbox(false);
@@ -307,6 +312,7 @@ public class BlackKnight : MonoBehaviour, IDamageable
     private IEnumerator SkyRoutine()
     {
         busy = true;
+        SetHitbox(false);
         anim.Play("BK_weapon_fall_light", 0, 0f);
 
         yield return new WaitForSeconds(0.1f);
