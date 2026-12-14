@@ -17,6 +17,7 @@ public class MoonGuardian : MonoBehaviour, IDamageable
         public int onlyBelowHealth = 0;   // 0 = sempre; senão só com esta vida ou menos
         public float gapBetween = 0.2f;   // pausa entre golpes (Attack) ou passagens (DashCombo)
         public float cooldown = 1f;
+        public float recovery = 0f;
     }
 
     [Header("Vida")]
@@ -37,6 +38,8 @@ public class MoonGuardian : MonoBehaviour, IDamageable
 
     [Header("Combate")]
     [SerializeField] private Transform attackHitboxes;     // pai "Attack" com Hitbox1 e Hitbox2
+    [SerializeField] private float hurtImmunityTime = 2f;   // depois de reagir, ignora o stun por este tempo
+    private float nextHurtAllowed;
 
     [Header("Moveset")]
     [SerializeField] private Combo[] combos = new Combo[]
@@ -247,9 +250,16 @@ public class MoonGuardian : MonoBehaviour, IDamageable
                 {
                     yield return DashPass(dashTime * 2f);
                     Face(-dir);
-                    yield return new WaitForSeconds(c.gapBetween);
+                    if (i < dashPasses - 1) yield return new WaitForSeconds(c.gapBetween);
                 }
                 break;
+        }
+
+        // Recovery: parado, janela para o player punir
+        if (c.recovery > 0f)
+        {
+            Stop("Idle");
+            yield return WaitFacing(c.recovery);
         }
 
         End();
@@ -326,7 +336,10 @@ public class MoonGuardian : MonoBehaviour, IDamageable
         if (flash != null) flash.Flash();
         if (health <= 0) { Kill(); return; }
         if (CameraShake.Instance != null) CameraShake.Instance.ShakeLight();
-        if (!busy) StartCoroutine(Hit());
+
+        // Só reage (stun) se está livre e fora da janela de imunidade
+        if (!busy && Time.time >= nextHurtAllowed)
+            StartCoroutine(Hit());
     }
     
     private IEnumerator Hit()
@@ -334,6 +347,7 @@ public class MoonGuardian : MonoBehaviour, IDamageable
         busy = true;
         Stop("Hit");
         yield return Play("Hit");
+        nextHurtAllowed = Time.time + hurtImmunityTime;
         End();
     }
 

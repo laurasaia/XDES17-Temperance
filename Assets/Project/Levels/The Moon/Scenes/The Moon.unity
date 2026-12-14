@@ -87009,7 +87009,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6abf9a38bf628c4aa9be55819c714d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonGuardian
-  maxHealth: 100
+  maxHealth: 110
   chaseSpeed: 4
   walkBackSpeed: 1
   spriteFacesRight: 1
@@ -87017,13 +87017,14 @@ MonoBehaviour:
   turnDelay: 0.5
   tooCloseRange: 1.8
   idealRange: 2.5
-  decisionCooldown: 1.5
+  decisionCooldown: 0.7
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
   arenaLeft: {fileID: 1274191290}
   arenaRight: {fileID: 827048964}
   attackHitboxes: {fileID: 863201448}
+  hurtImmunityTime: 2
   combos:
   - name: Attack1
     kind: 0
@@ -87033,7 +87034,8 @@ MonoBehaviour:
     maxRange: 5
     onlyBelowHealth: 0
     gapBetween: 0
-    cooldown: 7
+    cooldown: 4
+    recovery: 0
   - name: Attack2
     kind: 0
     clips:
@@ -87042,7 +87044,8 @@ MonoBehaviour:
     maxRange: 5
     onlyBelowHealth: 0
     gapBetween: 0
-    cooldown: 7
+    cooldown: 4
+    recovery: 0
   - name: Attack1 + 2
     kind: 0
     clips:
@@ -87051,8 +87054,9 @@ MonoBehaviour:
     minRange: 0
     maxRange: 5
     onlyBelowHealth: 0
-    gapBetween: 0.3
-    cooldown: 7
+    gapBetween: 0.2
+    cooldown: 4
+    recovery: 0
   - name: Dash
     kind: 1
     clips: []
@@ -87060,15 +87064,17 @@ MonoBehaviour:
     maxRange: 8
     onlyBelowHealth: 0
     gapBetween: 0
-    cooldown: 1
+    cooldown: 0.7
+    recovery: 0.6
   - name: Dash x3
     kind: 2
     clips: []
     minRange: 0
     maxRange: 9
-    onlyBelowHealth: 40
+    onlyBelowHealth: 50
     gapBetween: 0
-    cooldown: 2
+    cooldown: 1.5
+    recovery: 0.6
   dashSpeed: 8
   dashTime: 0.7
   dashDamage: 2
