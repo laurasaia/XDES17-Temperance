@@ -426,7 +426,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '<size=140%><b>Obrigada por Jogar!</b></size>
+  m_text: '<size=140%><b>Obrigado por Jogar!</b></size>
 
 '
   m_isRightToLeft: 0

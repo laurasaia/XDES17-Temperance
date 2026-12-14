@@ -42259,34 +42259,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -48
       objectReference: {fileID: 0}
-    - target: {fileID: 404440311718250400, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 404440311718250400, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 404440311718250400, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Resume
-      objectReference: {fileID: 0}
-    - target: {fileID: 404440311718250400, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PauseMenu, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 404440311718250400, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 1563652482920787162, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1563652482920787162, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Quit
-      objectReference: {fileID: 0}
     - target: {fileID: 1631158479902238727, guid: cc67ea72ea08a584d9a9fd0d3a9a14cd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -87203,7 +87175,7 @@ MonoBehaviour:
   turnDelay: 0.5
   tooCloseRange: 1.8
   idealRange: 2.5
-  decisionCooldown: 1
+  decisionCooldown: 0.9
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
