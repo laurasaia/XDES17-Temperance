@@ -7,6 +7,9 @@ public class PlayerSpawner : MonoBehaviour
         var player = FindAnyObjectByType<PlayerInventory>();
         if (player == null) return;
 
+        // Veio de uma porta? (a porta deixou um id)
+        bool cameFromDoor = !string.IsNullOrEmpty(SpawnState.NextSpawnId);
+
         SpawnPoint target = null;
         foreach (var sp in FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None))
         {
@@ -17,8 +20,8 @@ public class PlayerSpawner : MonoBehaviour
         Vector3? pos = null;
         if (target != null) pos = target.transform.position;
 
-        // Checkpoint forte (ilha do boss): vale após a morte, na mesma cena
-        if (Checkpoint.PersistentValidHere)
+        // Checkpoint forte (espelho/ilha): só após morte ou início, nunca ao chegar por porta
+        if (!cameFromDoor && Checkpoint.PersistentValidHere)
             pos = Checkpoint.Persistent;
 
         if (pos.HasValue)

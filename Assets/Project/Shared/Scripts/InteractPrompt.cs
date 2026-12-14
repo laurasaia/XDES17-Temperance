@@ -13,14 +13,14 @@ public class InteractPrompt : MonoBehaviour
     [SerializeField] private TMP_Text label;
     [SerializeField] private CanvasGroup group;
     [SerializeField] private float fadeSpeed = 8f;
-    [SerializeField] private float worldScale = 1.7f; 
-    
+    [SerializeField] private float worldScale = 1.7f;
+
     private Transform player;
     private bool forcedHidden;
 
     void Start()
     {
-        var p = FindFirstObjectByType<PlayerInventory>();
+        var p = FindAnyObjectByType<PlayerInventory>();
         if (p != null) player = p.transform;
 
         label.text = verb;
@@ -58,6 +58,7 @@ public class InteractPrompt : MonoBehaviour
 
     void LateUpdate()
     {
+        // Tamanho constante no mundo, independente da escala do pai
         float p = transform.parent != null ? Mathf.Abs(transform.parent.lossyScale.x) : 1f;
         float s = p < 0.0001f ? 1f : worldScale / p;
         transform.localScale = new Vector3(s, s, 1f);

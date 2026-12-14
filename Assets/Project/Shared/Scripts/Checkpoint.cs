@@ -26,6 +26,16 @@ public class Checkpoint : MonoBehaviour
         persistentScene = null;
     }
 
+    // Usado pelo espelho: grava checkpoint comum e forte
+    public static void SetPersistent(Vector2 pos)
+    {
+        Current = pos;
+        HasCheckpoint = true;
+        Persistent = pos;
+        HasPersistent = true;
+        persistentScene = SceneManager.GetActiveScene().name;
+    }
+
     void Start()
     {
         if (setOnStart) Set();

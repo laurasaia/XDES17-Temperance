@@ -17,7 +17,6 @@ public class FinalCutscene : MonoBehaviour
     [SerializeField] private float timeToLeave = 17f;
     [SerializeField] private string nextScene = "Intro Diabo";
 
-
     [Header("Tremor pela música")]
     [SerializeField] private Unity.Cinemachine.CinemachineImpulseSource impulse; // o do Player
     [SerializeField] private float minForce = 0.03f;
@@ -25,7 +24,11 @@ public class FinalCutscene : MonoBehaviour
     [SerializeField] private float loudnessScale = 6f;   // sensibilidade
     [SerializeField] private float shakeInterval = 0.08f; // tremor frequente
     [SerializeField, Range(0f, 1f)] private float verticalAmount = 0.25f; // 0 = só horizontal
-    
+
+    [Header("Vibração do controle")]
+    [SerializeField] private bool rumbleEnabled = true;
+    [SerializeField] private float rumbleScale = 1.2f;   // multiplica a força do tremor
+
     void OnEnable()  => MusicManager.OnSequenceFinalStarted += Begin;
     void OnDisable() => MusicManager.OnSequenceFinalStarted -= Begin;
 
@@ -73,17 +76,29 @@ public class FinalCutscene : MonoBehaviour
             // cresce com o tempo e com a música
             float force = Mathf.Lerp(minForce, maxForce, Mathf.Clamp01(intensity * 0.7f + progress * 0.5f));
 
-            if (impulse != null && Time.time >= nextShake)
+            if (Time.time >= nextShake)
             {
-                float dirX = Random.value < 0.5f ? -1f : 1f;
-                Vector3 v = new Vector3(dirX, Random.Range(-1f, 1f) * verticalAmount, 0f) * force;
-                impulse.GenerateImpulse(v);
+                if (impulse != null)
+                {
+                    float dirX = Random.value < 0.5f ? -1f : 1f;
+                    Vector3 v = new Vector3(dirX, Random.Range(-1f, 1f) * verticalAmount, 0f) * force;
+                    impulse.GenerateImpulse(v);
+                }
+
+                // Controle vibra junto, na mesma força
+                if (rumbleEnabled && Rumble.Instance != null)
+                {
+                    float k = Mathf.Clamp01(Mathf.InverseLerp(minForce, maxForce, force) * rumbleScale);
+                    Rumble.Instance.Play(k * 0.8f, k, shakeInterval * 1.5f);
+                }
+
                 nextShake = Time.time + shakeInterval;
             }
             t += Time.deltaTime;
             yield return null;
         }
 
+        if (Rumble.Instance != null) Rumble.Instance.Stop();
         SpawnState.NextSpawnId = "";
         SceneManager.LoadScene(nextScene);
     }

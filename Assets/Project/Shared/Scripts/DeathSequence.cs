@@ -35,26 +35,27 @@ public class DeathSequence : MonoBehaviour
         if (!playing) StartCoroutine(Run());
     }
 
-   private IEnumerator Run()
-{
-    playing = true;
-    root.blocksRaycasts = true;
+    private IEnumerator Run()
+    {
+        playing = true;
+        root.blocksRaycasts = true;
 
-    yield return Fade(root, 0f, 1f);        // escurece a tela
-    yield return Fade(card, 0f, 1f);        // aparece a carta
-    if (title != null) yield return Fade(title, 0f, 1f);
+        yield return Fade(root, 0f, 1f);        // escurece a tela
+        yield return Fade(card, 0f, 1f);        // aparece a carta
+        if (title != null) yield return Fade(title, 0f, 1f);
 
-    // Pausa curta para o jogador não confirmar sem querer
-    yield return new WaitForSecondsRealtime(inputDelay);
-    if (prompt != null) yield return Fade(prompt, 0f, 1f);
+        // Pausa curta para o jogador não confirmar sem querer
+        yield return new WaitForSecondsRealtime(inputDelay);
+        if (prompt != null) yield return Fade(prompt, 0f, 1f);
 
-    // Espera o jogador confirmar
-    while (!AnyConfirm())
-        yield return null;
+        // Espera o jogador confirmar
+        while (!AnyConfirm())
+            yield return null;
 
-    SpawnState.NextSpawnId = "";
-    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-}
+        SpawnState.NextSpawnId = "";
+        PlayerInventory.ResetKey();     // perde a chave; o buff de vida (bonusMax) é mantido
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 
     private bool AnyConfirm()
     {

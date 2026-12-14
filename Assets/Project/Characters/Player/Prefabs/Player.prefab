@@ -55,6 +55,7 @@ GameObject:
   - component: {fileID: 2899870378534470216}
   - component: {fileID: 1854467237468346300}
   - component: {fileID: 2447638255792578744}
+  - component: {fileID: 9198596352553168548}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -72,7 +73,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.21, y: -1.997, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 34312268776657416}
@@ -201,8 +202,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.026195943, y: 0.56518734}
-  m_Size: {x: 0.5721439, y: 0.91363525}
+  m_Offset: {x: 0.026195943, y: 0.53473175}
+  m_Size: {x: 0.5721439, y: 0.97454643}
   m_Direction: 0
 --- !u!114 &3828559046949444181
 MonoBehaviour:
@@ -255,7 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0292b29f159f57f40a8295c91fcc6a42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  jumpForce: 11
+  jumpForce: 12
   groundCheck: {fileID: 34312268776657416}
   groundCheckRadius: 0.1
   groundLayer:
@@ -431,6 +432,27 @@ MonoBehaviour:
   flashColor: {r: 1, g: 0.23529412, b: 0.23529412, a: 1}
   flashTime: 0.08
   flashes: 2
+--- !u!114 &9198596352553168548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4164194383566927734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4b7f9dd5f1af74583297a52e569539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnstuckGuard
+  solidLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  overlapTimeToPush: 0.15
+  pushDistance: 1.2
+  safeSaveInterval: 0.25
 --- !u!1 &5878139034060829266
 GameObject:
   m_ObjectHideFlags: 0

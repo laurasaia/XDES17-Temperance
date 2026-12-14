@@ -13,7 +13,12 @@ public class KeyHud : MonoBehaviour
     void OnEnable()  => PlayerInventory.OnKeyChanged += Refresh;
     void OnDisable() => PlayerInventory.OnKeyChanged -= Refresh;
 
-    void Start() => SetVisible(false);
+    // Lê o estado atual, em vez de forçar "escondido" (corrige a HUD vazia ao trocar de cena)
+    void Start()
+    {
+        var inv = FindAnyObjectByType<PlayerInventory>();
+        SetVisible(inv != null && inv.HasKey);
+    }
 
     void Refresh(bool hasKey) => SetVisible(hasKey);
 
